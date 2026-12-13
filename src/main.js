@@ -27,7 +27,7 @@ probe.src = '/tania.webp';
 
 /* ── type and reveals ── */
 document.fonts.ready.then(() => {
-  if (!reduce) $$('[data-split]').forEach((el) => SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (s) => gsap.from(s.lines, { yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }) }));
+  if (!reduce) $$('[data-split]').forEach((el) => SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (s) => gsap.from(s.lines, { yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' }, onComplete: () => (s.masks || []).forEach((m) => { m.style.overflow = 'visible'; }) }) }));
   ScrollTrigger.refresh();
 });
 ScrollTrigger.batch('.rv', { start: 'top 94%', once: true, onEnter: (els) => els.forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 90)) });
