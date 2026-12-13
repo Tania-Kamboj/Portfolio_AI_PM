@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --ink: #0b0b0c;
   --smoke: #8a8d93;
   --cherry: #c8102e;
@@ -338,3 +338,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* the line mask also clipped the tails of letters like y and g: give each masked line room below and above */
 [data-split] > div { padding: .06em 0 .24em; margin: -.06em 0 -.24em; }
+
+/* browser autofill paints a pale blue box over the fields; keep them transparent */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, textarea:-webkit-autofill { -webkit-text-fill-color: var(--bone); caret-color: var(--bone); -webkit-box-shadow: 0 0 0 1000px #0d0a0b inset; box-shadow: 0 0 0 1000px #0d0a0b inset; border-radius: 0; transition: background-color 600000s 0s, color 600000s 0s; }
+input:autofill { background-clip: text; }
