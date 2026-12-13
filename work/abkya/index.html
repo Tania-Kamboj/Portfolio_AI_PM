@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AbKya — Tania, AI Product Manager</title>
+  <meta name="description" content="How I built AbKya, a site that helps students decide what to study after Class 10 or 12, from the first question to a live website." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="case" data-page="case">
+  <header class="nav"><a class="mark" href="/">tania<i>.</i></a><nav aria-label="Main"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#stack">Stack</a><a href="/#journey">Journey</a><a href="/#contact">Contact</a></nav><a class="cv" href="/cv/Tania_Resume.pdf" download>Résumé ↓</a></header>
+  <main>
+    <section class="chead">
+      <div class="chead-grid"><div class="col">
+        <p class="mono">Case study · 1 of 2</p>
+        <h1>AbKya</h1>
+        <p class="lede">Everyone asks a student the same thing after Class 10 or 12: <em>ab kya?</em> What now? I built the place that helps them answer it.</p>
+        <ul class="metas"><li><b>My part</b> research, PRD, design, build, launch</li><li><b>Worked</b> alone</li><li><b>Built with</b> React · TypeScript · Node.js · Express · MongoDB</li></ul>
+        <div class="btns"><a class="pill" href="https://abkya-ecru.vercel.app/" target="_blank" rel="noopener">Open the live site</a><a class="ghost" href="https://app.notion.com/p/AbKya-Product-Requirements-Document-42b9708fa69c81f0abc4d301a88ae4d1" target="_blank" rel="noopener">Read the PRD</a><a class="ghost" href="https://miro.com/app/board/uXjVH0AZVfY=/?share_link_id=11819884773" target="_blank" rel="noopener">See the product flow</a></div>
+      </div>
+      <div class="shotframe" aria-hidden="true"><figure><img src="/shots/abkya.jpg" alt="" /></figure></div></div>
+    </section>
+    <section class="csec rv"><h2 data-n="the problem">Who was stuck, and why</h2><div>
+      <p>After Class 10 and Class 12, a student has to pick a stream, an exam or a college. The facts they need are spread over dozens of government and college websites. They are hard to compare and often out of date.</p>
+      <p class="big">Most students give up and pick whatever their friends pick.</p></div></section>
+    <section class="csec rv"><h2 data-n="what I did">From the first question to a live site</h2><div>
+      <ul>
+        <li>Wrote the PRD and drew the whole product flow before writing any code.</li>
+        <li>Collected and checked <b>300+</b> courses, exams and colleges myself, from official sources.</li>
+        <li>Designed and built the site, with a secure login and a wishlist to save options.</li>
+        <li>Designed the prompts and context for an AI assistant that answers in English and Hinglish, based on the student's stream and the page they are on.</li>
+        <li>Tested it with users and changed it after what I saw.</li>
+        <li>Kept the 3D visuals light enough for the cheap phones most students have.</li>
+      </ul></div></section>
+    <section class="csec rv"><h2 data-n="the choices">What I chose</h2><div>
+      <ul class="choices">
+        <li><b>Check every entry by hand, from official sources.</b> A wrong date or fee costs a student a year, so the data comes before the features.</li>
+        <li><b>Answer in English and in Hinglish.</b> That is how students actually talk and read.</li>
+        <li><b>Make the assistant use the page the student is on.</b> A question about engineering should not get an answer about arts.</li>
+        <li><b>Keep it fast on low-end phones.</b> The real users decided how much 3D I could keep.</li>
+        <!-- Add the things you said no to here, as: <li class="no"><b>Said no to …</b> because …</li> -->
+      </ul></div></section>
+    <section class="csec rv"><h2 data-n="where the machine stops">What the AI does, and what I check</h2><div>
+      <p>The assistant answers questions. A person checks the 300+ courses, exams and colleges it draws on. The computer helps students find things; it does not get to decide what is true.</p></div></section>
+    <section class="csec rv"><h2 data-n="what I learned">The code was the easy part</h2><div>
+      <p>Getting the data right took the longest. If I did it again, I would start with the data on day one and build the screens around it.</p></div></section>
+
+    <nav class="casenav" aria-label="More work"><a class="ghost" href="/#abkya">← Back to the journey</a><a class="pill" href="/work/taana/">Next: Taana →</a></nav>
+    <p class="mono" style="text-align:center;padding:0 0 40px;margin:0">Designed and built by Tania, 2026.</p>
+  </main>
+  <script type="module" src="/src/case.js"></script>
+</body>
+</html>

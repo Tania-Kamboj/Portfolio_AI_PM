@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Taana — Tania, AI Product Manager</title>
+  <meta name="description" content="How I built Taana, a tool that keeps a team plan up to date, where a person approves every change the AI suggests." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="case" data-page="case">
+  <header class="nav"><a class="mark" href="/">tania<i>.</i></a><nav aria-label="Main"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#stack">Stack</a><a href="/#journey">Journey</a><a href="/#contact">Contact</a></nav><a class="cv" href="/cv/Tania_Resume.pdf" download>Résumé ↓</a></header>
+  <main>
+    <section class="chead">
+      <div class="chead-grid"><div class="col">
+        <p class="mono">Case study · 2 of 2</p>
+        <h1>Taana</h1>
+        <p class="lede">Teams make a plan, and then the plan quietly goes out of date. I built a tool that keeps it current, and asks a person before it changes anything.</p>
+        <ul class="metas"><li><b>My part</b> the PRD and the whole build</li><li><b>Worked</b> alone</li><li><b>Built with</b> React · TypeScript · Fastify · PostgreSQL</li></ul>
+        <div class="btns"><a class="pill" href="https://taana.onrender.com/" target="_blank" rel="noopener">Open the live site (invite only)</a><a class="ghost" href="https://app.notion.com/p/Taana-Product-Requirements-Document-4319708fa69c81928317f50737611ff7" target="_blank" rel="noopener">Read the PRD</a></div>
+      </div>
+      <div class="shotframe" aria-hidden="true"><figure><img src="/shots/taana.jpg" alt="" /></figure></div></div>
+    </section>
+    <section class="csec rv"><h2 data-n="the problem">Plans go stale</h2><div>
+      <p>Decisions get made in chats and meetings. Nobody goes back to update the plan. Then a date slips and everyone is surprised.</p>
+      <p class="big">A good tool should warn you early, not after the deadline has gone.</p></div></section>
+    <section class="csec rv"><h2 data-n="what I did">What Taana does</h2><div>
+      <ul>
+        <li>Wrote the PRD, then built the whole product on my own.</li>
+        <li>You paste in a messy brief and the AI turns it into a clear project plan.</li>
+        <li>Chat and meeting notes turn into suggested changes to the plan. <b>A person approves each one</b> before anything moves.</li>
+        <li>It tries <b>2,000</b> possible futures for the delivery date, counting holidays and leave, and shows which tasks and dates move when work slips.</li>
+        <li>Every company's data stays separate and private, enforced in the database with row-level security. <b>170+</b> automated tests check that it all keeps working.</li>
+        <li>Rolled out slowly, by invite, so I could watch and fix.</li>
+      </ul></div></section>
+    <section class="forecast" id="forecast" data-forecast aria-labelledby="f-h">
+      <h2 id="f-h">Try it: <em>what if a task slips?</em></h2>
+      <p>Every pencil line is one way a sample project could play out. Make the build run late, or add a week of leave, and watch the finish date move.</p>
+      <div class="fbox">
+        <canvas width="1000" height="520" role="img" aria-label="Two thousand thin lines showing possible ways a six-task project could finish, with the likely finish dates marked"></canvas>
+        <div class="fctl">
+          <label for="slip">The build runs late by <b id="slipv">0 days</b><input id="slip" type="range" min="0" max="10" value="0" /></label>
+          <label><input id="leave" type="checkbox" /> Add a week of leave</label>
+        </div>
+        <p class="fread" id="fread" aria-live="polite"></p>
+        <p class="fnote">A sample project with made-up tasks, to show how the forecast works. Weekends are skipped.</p>
+      </div>
+    </section>
+    <section class="csec rv"><h2 data-n="the choices">What I chose</h2><div>
+      <ul class="choices">
+        <li><b>The AI suggests, a person decides.</b> Nothing in the plan changes until someone approves it.</li>
+        <li><b>Show a range, not one date.</b> A single date looks sure when it is not.</li>
+        <li><b>Keep each company's data apart in the database itself,</b> not only in the app.</li>
+        <li><b>Open it to a few people first.</b> An invite-only start meant I could fix things before many saw them.</li>
+        <!-- Add the things you said no to here, as: <li class="no"><b>Said no to …</b> because …</li> -->
+      </ul></div></section>
+    <section class="csec rv"><h2 data-n="what I learned">Plans always change</h2><div>
+      <p>I stopped asking how to make people stick to a plan, and started asking how to make a change easy to see and easy to approve.</p></div></section>
+    <nav class="casenav" aria-label="More work"><a class="ghost" href="/work/abkya/">← Previous: AbKya</a><a class="pill" href="/#contact">Get in touch →</a></nav>
+    <p class="mono" style="text-align:center;padding:0 0 40px;margin:0">Designed and built by Tania, 2026.</p>
+  </main>
+  <script type="module" src="/src/case.js"></script>
+</body>
+</html>
