@@ -199,8 +199,8 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   if (data.botcheck) return;
-  const key = import.meta.env.VITE_WEB3FORMS_KEY;
-  if (!key) { location.href = `mailto:taniapmvt@gmail.com?subject=${encodeURIComponent('Hello from ' + data.name)}&body=${encodeURIComponent(data.message + '\n\n' + data.name + ' · ' + data.email)}`; return; }
+  // Web3Forms access keys are meant to be public (they only allow sending to the owner's inbox), so a built-in value is safe
+  const key = import.meta.env.VITE_WEB3FORMS_KEY || '98a98932-da7b-4ed5-8952-f736476d7a38';
   try {
     const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ access_key: key, name: data.name, email: data.email, message: data.message, subject: 'New message from your portfolio' }) });
     if (!r.ok) throw 0;
