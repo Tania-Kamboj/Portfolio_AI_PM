@@ -37,11 +37,11 @@ ScrollTrigger.batch('.rv', { start: 'top 94%', once: true, onEnter: (els) => els
 const sg = $('#sgrid');
 function placeStats() {
   if (!sg) return;
-  const W = sg.clientWidth, k = W / 1200;
+  const k = sg.clientWidth / 1200, ky = sg.clientHeight / 680;
   $$('.s', sg).forEach((el) => {
     if (!desk()) { el.style.left = el.style.top = ''; return; }
     const [id, f] = el.dataset.c.split(':'), path = $('#arc' + id), pt = path.getPointAtLength(path.getTotalLength() * parseFloat(f));
-    const x = pt.x * k, y = pt.y * k, right = pt.x > 800;
+    const x = pt.x * k, y = pt.y * ky, right = pt.x > 800;
     el.classList.toggle('flip', right);
     el.style.top = (y - el.offsetHeight + 6) + 'px';
     el.style.left = right ? (x - el.offsetWidth) + 'px' : x + 'px';
@@ -228,11 +228,10 @@ if (!reduce) {
   gsap.to('.hero-copy', { yPercent: -14, opacity: .2, ease: 'none', scrollTrigger: { trigger: '#top', start: '40% top', end: 'bottom top', scrub: true } });
   // the signature writes itself in
   gsap.from('.sign', { rotate: -16, y: 30, opacity: 0, duration: 1.4, ease, scrollTrigger: { trigger: '.sign', start: 'top 90%' } });
-  // threads draw as you arrive, numbers rise onto them
-  $$('.arcs path').forEach((p, i) => {
-    const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
-    gsap.to(p, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '#sgrid', start: 'top 85%', end: 'center 45%', scrub: .8 } });
-  });
+  // threads travel edge to edge as the section scrolls in, and each number appears as the line reaches it
+  const tt = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#sgrid', start: 'top 98%', end: 'top 38%', scrub: .5 } });
+  $$('.arcs path').forEach((p) => { p.style.strokeDasharray = 4000; p.style.strokeDashoffset = 4000; tt.to(p, { strokeDashoffset: 0, duration: 1 }, 0); });
+  $$('.s').forEach((el) => { const f = parseFloat(el.dataset.c.split(':')[1]); tt.from(el, { y: 30, opacity: 0, duration: .22, ease: 'power2.out' }, Math.max(0, f - .14)); });
   // about portrait opens like the hero one
   gsap.from('#portrait2', { clipPath: 'inset(100% 0 0 0)', duration: 1.6, ease, scrollTrigger: { trigger: '#portrait2', start: 'top 85%' } });
   gsap.from('#portrait2 .arch', { scale: 1.12, duration: 2, ease, scrollTrigger: { trigger: '#portrait2', start: 'top 85%' } });
