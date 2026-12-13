@@ -236,7 +236,8 @@ if (!reduce) {
   gsap.from('#portrait2', { clipPath: 'inset(100% 0 0 0)', duration: 1.6, ease, scrollTrigger: { trigger: '#portrait2', start: 'top 85%' } });
   gsap.from('#portrait2 .arch', { scale: 1.12, duration: 2, ease, scrollTrigger: { trigger: '#portrait2', start: 'top 85%' } });
   // tilted card swings in
-  gsap.from('.card3d', { y: 80, rotateX: 24, opacity: 0, duration: 1.6, ease, scrollTrigger: { trigger: '#stagecard', start: 'top 85%' } });
+  // (animate the wrapper, not the card: GSAP's inline transform on the card would override the pointer tilt)
+  gsap.from('#stagecard', { y: 80, opacity: 0, duration: 1.6, ease, scrollTrigger: { trigger: '#stagecard', start: 'top 85%' }, clearProps: 'transform,opacity' });
   // forecast card, dial and bubbles arrive softly
   gsap.from('.fcard', { y: 60, duration: 1.4, ease, scrollTrigger: { trigger: '.fcard', start: 'top 88%' } });
   gsap.from('.dial', { scale: .88, rotate: -25, opacity: 0, duration: 1.8, ease, scrollTrigger: { trigger: '.dial', start: 'top 85%' } });
