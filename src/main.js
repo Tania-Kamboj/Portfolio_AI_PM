@@ -4,7 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initForecast } from './forecast.js';
+import { initNav } from './nav.js';
 
+initNav();
 gsap.registerPlugin(ScrollTrigger, SplitText);
 gsap.ticker.lagSmoothing(0);
 const $ = (s, r = document) => r.querySelector(s);
@@ -111,7 +113,7 @@ const GROUPS = [
 ];
 const pit = $('#pit');
 function bubbles() {
-  const W = pit.clientWidth, H = pit.clientHeight, small = W < 700, items = [];
+  let W = pit.clientWidth, H = pit.clientHeight; const small = W < 700, items = [];
   let n = 0;
   GROUPS.forEach(([cls, list]) => list.forEach((label) => {
     const el = document.createElement('div'); el.className = 'bub ' + cls; el.textContent = label; el.setAttribute('role', 'img'); el.setAttribute('aria-label', label);
@@ -120,6 +122,8 @@ function bubbles() {
     items.push({ el, r, x: r + Math.random() * (W - r * 2), y: -r * 2 - n++ * 22 - Math.random() * 40, vx: 0, vy: 0, drag: false });
   }));
   let drag = null, last = { x: 0, y: 0 }, running = false, visible = false;
+  // the floor follows the pit if the window is resized, so bubbles never sink below it
+  new ResizeObserver(() => { W = pit.clientWidth; H = pit.clientHeight; items.forEach((it) => { it.x = Math.min(it.x, W - it.r); it.y = Math.min(it.y, H - it.r); }); }).observe(pit);
   const step = (dt) => {
     items.forEach((b) => { if (!b.drag) { b.vy += 1400 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= .995; } });
     for (let it = 0; it < 4; it++) {
@@ -255,3 +259,8 @@ if (!reduce) {
     b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .9, ease: 'elastic.out(1, .45)', overwrite: 'auto' }));
   });
 }
+
+/* triggers are created in code order, not page order: sort them by position so pinned sections space the page correctly */
+ScrollTrigger.sort();
+ScrollTrigger.refresh();
+addEventListener('load', () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); });

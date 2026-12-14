@@ -21,11 +21,18 @@
 <body data-page="home">
   <a class="skip" href="#work">Skip to the work</a>
 
-  <header class="nav">
+  <header class="nav" id="nav">
     <a class="mark" href="#top">tania<i>.</i></a>
-    <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
-    <a class="cv" href="/cv/Tania_Resume.pdf" download>Résumé ↓</a>
+    <nav class="nav-links" aria-label="Main"><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+    <div class="nav-end">
+      <a class="cv" href="/cv/Tania_Resume.pdf" download="Tania_Resume.pdf">Résumé <span aria-hidden="true">↓</span></a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+    </div>
   </header>
+  <div class="drawer" id="drawer">
+    <nav aria-label="Menu"><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+    <p class="drawer-cv"><a href="/cv/Tania_Resume.pdf" download="Tania_Resume.pdf">Résumé ↓</a></p>
+  </div>
 
   <main>
     <!-- HERO -->
@@ -45,49 +52,11 @@
       <p class="mono hero-foot rv">Greater Noida · Graduated 2026 · Happy to move anywhere</p>
     </section>
 
-    <!-- STATEMENT -->
-    <section class="sec dusk statement" id="approach">
-      <p class="mono rv">( 001 — How I think )</p>
-      <h2 class="h1x" data-split>Products that earn <em>real trust.</em></h2>
-      <p class="rv narrow">I find out who is stuck and why, write it down, build it, and watch how people use it. Then I fix what confuses them.</p>
-      <p class="sign rv" aria-hidden="true">Tania</p>
-    </section>
-
-    <!-- NUMBERS -->
-    <section class="sec dark nums" id="numbers">
-      <p class="mono rv">( 002 — In numbers )</p>
-      <dl class="sgrid" id="sgrid">
-        <svg class="arcs" viewBox="0 0 1200 680" preserveAspectRatio="none" aria-hidden="true"><path id="arcA" d="M-60 120 C 250 120, 350 380, 600 380 S 950 100, 1260 130"/><path id="arcB" d="M-60 540 C 250 540, 420 290, 700 290 S 1000 540, 1260 500"/></svg>
-        <div class="s" data-c="A:.075"><dt>2</dt><dd>AI products planned, built and launched by me</dd></div>
-        <div class="s" data-c="B:.22"><dt>300<sup>+</sup></dt><dd>courses, exams and colleges, checked by hand from official sources</dd></div>
-        <div class="s" data-c="A:.46"><dt>170<sup>+</sup></dt><dd>automated tests that keep Taana working</dd></div>
-        <div class="s" data-c="B:.92"><dt>100<sup>+</sup></dt><dd>students taught and mentored</dd></div>
-        <div class="s" data-c="A:.935"><dt>3</dt><dd>national hackathons, 40 teams each, as core team</dd></div>
-      </dl>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="sec light about" id="about">
-      <div class="about-grid">
-        <div class="portrait small" id="portrait2"><div class="arch"><span class="mono-t" aria-hidden="true">T</span></div></div>
-        <div>
-          <p class="mono rv">( 003 — About )</p>
-          <h2 class="h2" data-split>I'm Tania, an AI product manager turning <em>messy problems</em> into calm, useful products, from the first question to the live site.</h2>
-          <p class="rv narrow">I studied Computer Science and like doing the work, not only talking about it. When something is broken, I want to know why, and then fix it. That's how I ended up building two products on my own, and found I like every part of it: understanding people, planning the work, and building it.</p>
-          <dl class="meta3 rv">
-            <div><dt>Studied</dt><dd>B.Tech, Computer Science Engineering<br />Baba Farid Group of Institutions, 2022 – 2026</dd></div>
-            <div><dt>Based in</dt><dd>Greater Noida, India<br />Happy to move anywhere</dd></div>
-            <div><dt>Outside work</dt><dd>Sketching, painting,<br />singing, reading</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
     <!-- WHAT I DO (tilted card) -->
     <section class="sec dark deck" id="skills">
       <div class="deck-grid">
         <div>
-          <p class="mono rv">( 004 — What I use )</p>
+          <p class="mono rv">( 001 — What I use )</p>
           <h2 class="h2" data-split>Four kinds <em>of tools.</em></h2>
           <p class="rv narrow soft">A product manager who can write the requirements, shape the AI's answers and build the thing knows what is quick, what is hard and what is worth it.</p>
         </div>
@@ -108,7 +77,7 @@
     <!-- SELECTED WORK (3D gallery) -->
     <section class="dark gal" id="work">
       <div class="gal-head">
-        <p class="mono">( 005 — Selected work )</p>
+        <p class="mono">( 002 — Selected work )</p>
         <h2 class="h2">Two products, <em>built alone.</em></h2>
       </div>
       <div class="viewport3d">
@@ -121,12 +90,11 @@
       <p class="mono gal-hint">Move your pointer, or scroll</p>
     </section>
 
-
     <!-- SMALLER BUILDS -->
     <section class="sec dark minis" id="projects">
       <div class="minis-head">
         <div>
-          <p class="mono rv">( 006 — Smaller builds )</p>
+          <p class="mono rv">( 003 — Smaller builds )</p>
           <h2 class="h2" data-split>Small projects, <em>made along the way.</em></h2>
         </div>
         <p class="narrow soft rv">Between the big two, I kept building small things to learn how products really work. Each one is live, so you can open it and try it.</p>
@@ -150,24 +118,53 @@
       </div>
     </section>
 
-    <!-- FEATURE: THE FORECAST -->
-    <section class="sec light feature" id="forecast-sec">
-      <div class="feat-grid">
+    <!-- STATEMENT -->
+    <section class="sec dusk statement" id="approach">
+      <p class="mono rv">( 004 — How I think )</p>
+      <h2 class="h1x" data-split>Products that earn <em>real trust.</em></h2>
+      <p class="rv narrow">I find out who is stuck and why, write it down, build it, and watch how people use it. Then I fix what confuses them.</p>
+      <p class="sign rv" aria-hidden="true">Tania</p>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="sec dark nums" id="numbers">
+      <p class="mono rv">( 005 — In numbers )</p>
+      <dl class="sgrid" id="sgrid">
+        <svg class="arcs" viewBox="0 0 1200 680" preserveAspectRatio="none" aria-hidden="true"><path id="arcA" d="M-60 120 C 250 120, 350 380, 600 380 S 950 100, 1260 130"/><path id="arcB" d="M-60 540 C 250 540, 420 290, 700 290 S 1000 540, 1260 500"/></svg>
+        <div class="s" data-c="A:.075"><dt>2</dt><dd>AI products planned, built and launched by me</dd></div>
+        <div class="s" data-c="B:.22"><dt>300<sup>+</sup></dt><dd>courses, exams and colleges, checked by hand from official sources</dd></div>
+        <div class="s" data-c="A:.46"><dt>170<sup>+</sup></dt><dd>automated tests that keep Taana working</dd></div>
+        <div class="s" data-c="B:.92"><dt>100<sup>+</sup></dt><dd>students taught and mentored</dd></div>
+        <div class="s" data-c="A:.935"><dt>3</dt><dd>national hackathons, 40 teams each, as core team</dd></div>
+      </dl>
+    </section>
+
+    <!-- THE STACK (bubbles) -->
+    <section class="sec light stack" id="stack">
+      <div class="stack-head">
         <div>
-          <p class="mono rv">( 007 — Inside Taana )</p>
-          <h2 class="h2" data-split>A date should say <em>how sure we are.</em></h2>
-          <p class="rv narrow">Every thin line is one way a project could go. Taana tries 2,000 of them, counting holidays and leave, and shows which tasks and dates move when work slips.</p>
-          <p class="rv narrow">Make the build run late, or add a week of leave, and watch the finish date move.</p>
-          <div class="row rv"><a class="pill dk" href="/work/taana/"><span>Read the Taana story</span><b aria-hidden="true">→</b></a></div>
+          <p class="mono rv">( 006 — The stack )</p>
+          <h2 class="h2" data-split>The stack, <em>in your hands.</em></h2>
         </div>
-        <div class="fcard rv" data-forecast>
-          <canvas width="1000" height="520" role="img" aria-label="Two thousand thin lines showing possible ways a six-task project could finish, with the likely finish dates marked"></canvas>
-          <div class="fctl">
-            <label for="slip">The build runs late by <b id="slipv">0 days</b><input id="slip" type="range" min="0" max="10" value="0" /></label>
-            <label class="chk"><input id="leave" type="checkbox" /> Add a week of leave</label>
-          </div>
-          <p class="fread" id="fread" aria-live="polite"></p>
-          <p class="fnote">A sample project with made-up tasks. Weekends are skipped.</p>
+        <ul class="key rv" aria-label="Colour key"><li><i class="k1"></i>Product</li><li><i class="k2"></i>AI</li><li><i class="k3"></i>Build</li><li><i class="k4"></i>Data</li></ul>
+      </div>
+      <div class="pit" id="pit" aria-label="Skills as bubbles you can drag"></div>
+      <p class="mono hint">Drag the bubbles</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sec light about" id="about">
+      <div class="about-grid">
+        <div class="portrait small" id="portrait2"><div class="arch"><span class="mono-t" aria-hidden="true">T</span></div></div>
+        <div>
+          <p class="mono rv">( 007 — About )</p>
+          <h2 class="h2" data-split>I'm Tania, an AI product manager turning <em>messy problems</em> into calm, useful products, from the first question to the live site.</h2>
+          <p class="rv narrow">I studied Computer Science and like doing the work, not only talking about it. When something is broken, I want to know why, and then fix it. That's how I ended up building two products on my own, and found I like every part of it: understanding people, planning the work, and building it.</p>
+          <dl class="meta3 rv">
+            <div><dt>Studied</dt><dd>B.Tech, Computer Science Engineering<br />Baba Farid Group of Institutions, 2022 – 2026</dd></div>
+            <div><dt>Based in</dt><dd>Greater Noida, India<br />Happy to move anywhere</dd></div>
+            <div><dt>Outside work</dt><dd>Sketching, painting,<br />singing, reading</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -189,17 +186,26 @@
       </div>
     </section>
 
-    <!-- THE STACK (bubbles) -->
-    <section class="sec light stack" id="stack">
-      <div class="stack-head">
+    <!-- FEATURE: THE FORECAST -->
+    <section class="sec light feature" id="forecast-sec">
+      <div class="feat-grid">
         <div>
-          <p class="mono rv">( 009 — The stack )</p>
-          <h2 class="h2" data-split>The stack, <em>in your hands.</em></h2>
+          <p class="mono rv">( 009 — Inside Taana )</p>
+          <h2 class="h2" data-split>A date should say <em>how sure we are.</em></h2>
+          <p class="rv narrow">Every thin line is one way a project could go. Taana tries 2,000 of them, counting holidays and leave, and shows which tasks and dates move when work slips.</p>
+          <p class="rv narrow">Make the build run late, or add a week of leave, and watch the finish date move.</p>
+          <div class="row rv"><a class="pill dk" href="/work/taana/"><span>Read the Taana story</span><b aria-hidden="true">→</b></a></div>
         </div>
-        <ul class="key rv" aria-label="Colour key"><li><i class="k1"></i>Product</li><li><i class="k2"></i>AI</li><li><i class="k3"></i>Build</li><li><i class="k4"></i>Data</li></ul>
+        <div class="fcard rv" data-forecast>
+          <canvas width="1000" height="520" role="img" aria-label="Two thousand thin lines showing possible ways a six-task project could finish, with the likely finish dates marked"></canvas>
+          <div class="fctl">
+            <label for="slip">The build runs late by <b id="slipv">0 days</b><input id="slip" type="range" min="0" max="10" value="0" /></label>
+            <label class="chk"><input id="leave" type="checkbox" /> Add a week of leave</label>
+          </div>
+          <p class="fread" id="fread" aria-live="polite"></p>
+          <p class="fnote">A sample project with made-up tasks. Weekends are skipped.</p>
+        </div>
       </div>
-      <div class="pit" id="pit" aria-label="Skills as bubbles you can drag"></div>
-      <p class="mono hint">Drag the bubbles</p>
     </section>
 
     <!-- JOURNEY (dial) -->
@@ -229,10 +235,12 @@
         <button class="pill" type="submit"><span>Send</span><b aria-hidden="true">→</b></button>
         <p class="thanks" id="thanks" role="status" hidden></p>
       </form>
-      <p class="links rv"><a href="mailto:taniapmvt@gmail.com">taniapmvt@gmail.com</a><a href="https://linkedin.com/in/taniapmvt" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Tania-Kamboj" target="_blank" rel="noopener">GitHub</a><a href="/cv/Tania_Resume.pdf" download>Résumé</a></p>
+      <p class="links rv"><a href="mailto:taniapmvt@gmail.com">taniapmvt@gmail.com</a><a href="https://linkedin.com/in/taniapmvt" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Tania-Kamboj" target="_blank" rel="noopener">GitHub</a><a href="/cv/Tania_Resume.pdf" download="Tania_Resume.pdf">Résumé</a></p>
       <p class="mono foot">Designed and built by Tania, 2026</p>
     </section>
-  </main>
+  
+
+</main>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

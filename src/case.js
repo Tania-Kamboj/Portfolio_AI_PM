@@ -3,7 +3,9 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { initForecast } from './forecast.js';
+import { initNav } from './nav.js';
 
+initNav();
 gsap.registerPlugin(ScrollTrigger, SplitText);
 gsap.ticker.lagSmoothing(0);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
