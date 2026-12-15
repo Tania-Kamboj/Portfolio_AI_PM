@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --ink: #0b0b0c;
   --smoke: #8a8d93;
   --cherry: #c8102e;
@@ -165,6 +165,8 @@ em { font-style: italic; color: var(--hi); }
 .wcard.text .wmeta { background: none; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .wcard.text .mono { color: rgba(255,255,255,.7); }
 .wcard.text p { color: #fff; }
+.gal-prog { display: none; }
+.gal-hint .hm { display: none; }
 .gal-hint { position: relative; z-index: 6; padding: 0 var(--pad); margin: 0; transform: translateY(2.2vh); }
 
 /* ───── feature ───── */
@@ -288,18 +290,28 @@ form .pill { grid-column: 1 / -1; justify-self: start; }
   .hero .portrait { right: 8vw; width: 62vw; height: 52svh; top: 14svh; bottom: auto; }
   .hero-copy { margin-top: 44svh; }
   .hero h1 { font-size: clamp(3.2rem, 15vw, 5.4rem); }
-  .sgrid { margin: 0; aspect-ratio: auto; display: grid; gap: 38px; }
+  .sgrid { margin: 26px 0 0; aspect-ratio: auto; display: grid; gap: 0; }
   .arcs { display: none; }
-  .s { position: static; }
-  .s.flip { flex-direction: row; text-align: left; }
+  .s, .s.flip { position: static; display: grid; grid-template-columns: minmax(112px, 36%) 1fr; align-items: center; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); text-align: left; }
+  .s:last-child { border-bottom: 1px solid var(--line); }
+  .s dt { font-size: clamp(3.4rem, 17vw, 4.8rem); line-height: .9; }
+  .s dd { max-width: none; margin: 0; }
   .about-grid, .deck-grid, .feat-grid, .how-grid, .jgrid, .csec, .chead-grid { grid-template-columns: 1fr; }
   .meta3 { grid-template-columns: 1fr; }
   .stagecard .card3d { transform: none !important; }
   .gal { height: auto; padding: 90px 0 50px; }
-  .viewport3d { perspective: none; display: block; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 0; }
-  .track { transform: none !important; gap: 16px; }
-  .wcard { flex-basis: 82vw; scroll-snap-align: center; -webkit-box-reflect: unset; }
-  .gal-hint { display: none; }
+  .viewport3d { perspective: none; display: block; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 0 18px; scrollbar-width: none; -ms-overflow-style: none; scroll-padding: 0 var(--pad); }
+  .viewport3d::-webkit-scrollbar { display: none; }
+  .gal-prog { display: block; position: relative; height: 2px; margin: 0 var(--pad); background: var(--line); border-radius: 2px; overflow: hidden; }
+  .gal-prog i { position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: var(--hi); border-radius: 2px; transition: transform .15s linear; }
+  .track { transform: none !important; gap: 16px; align-items: flex-start; }
+  .wcard { flex-basis: 80vw; aspect-ratio: auto; height: min(440px, 118vw); scroll-snap-align: center; -webkit-box-reflect: unset; }
+  .wcard img { object-position: top left; }
+  .wmeta { padding: 90px 20px 22px; }
+  .gal-hint { margin-top: 14px; transform: none; }
+  .gal-hint .hd { display: none; }
+  .gal-hint .hm { display: inline; }
+  .gal-hint b { font-weight: 500; color: var(--bone); }
   form { grid-template-columns: 1fr; }
   .shotframe figure { transform: none; }
   .stack-head { align-items: flex-start; }

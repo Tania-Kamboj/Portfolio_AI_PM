@@ -73,6 +73,17 @@ function buildGallery() {
   gal.addEventListener('pointermove', (e) => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; track.style.transform = `rotateY(${-14 + x * 6}deg) rotateX(${2 - y * 4}deg)`; }, { passive: true });
 }
 buildGallery();
+
+/* phone gallery: swipe row with a thin progress line instead of a scrollbar */
+const vp3 = $('.viewport3d'), progBar = $('.gal-prog i'), galN = $('#galn');
+function galProgress() {
+  if (!vp3 || !progBar || desk()) return;
+  const max = vp3.scrollWidth - vp3.clientWidth, w = Math.min(1, vp3.clientWidth / vp3.scrollWidth), p = max > 0 ? vp3.scrollLeft / max : 0;
+  const n = $$('.wcard', vp3).length;
+  progBar.style.width = (w * 100) + '%'; progBar.style.transform = `translateX(${p * (1 / w - 1) * 100}%)`;
+  if (galN) galN.textContent = (Math.round(p * (n - 1)) + 1) + ' / ' + n;
+}
+vp3 && vp3.addEventListener('scroll', galProgress, { passive: true }); addEventListener('resize', galProgress); galProgress();
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(buildGallery, 250); });
 
 
@@ -246,7 +257,7 @@ if (!reduce) {
   gsap.from('.fcard', { y: 60, duration: 1.4, ease, scrollTrigger: { trigger: '.fcard', start: 'top 88%' } });
   gsap.from('.dial', { scale: .88, rotate: -25, opacity: 0, duration: 1.8, ease, scrollTrigger: { trigger: '.dial', start: 'top 85%' } });
   // work gallery cards rise one after another
-  gsap.from('.wcard', { y: 70, opacity: 0, duration: 1.3, stagger: .15, ease, scrollTrigger: { trigger: '#work', start: 'top 70%' } });
+  gsap.from('.wcard', { y: desk() ? 70 : 0, opacity: 0, duration: 1.3, stagger: .15, ease, scrollTrigger: { trigger: '#work', start: 'top 70%' } });
   // steps slide their rule in
   $$('.steps li').forEach((li) => gsap.from(li, { borderTopColor: 'rgba(236,232,225,0)', duration: 1, scrollTrigger: { trigger: li, start: 'top 90%' } }));
   // big headings drift a little against the scroll
