@@ -11,6 +11,8 @@ export default defineConfig({
         main: resolve(root, 'index.html'),
         abkya: resolve(root, 'work/abkya/index.html'),
         taana: resolve(root, 'work/taana/index.html'),
+        nookd: resolve(root, 'work/nookd/index.html'),
+        vaani: resolve(root, 'work/vaani/index.html'),
       },
     },
   },

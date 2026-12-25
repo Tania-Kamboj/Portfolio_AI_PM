@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vaani — Tania, AI Product Manager</title>
+  <meta name="description" content="How I built Vaani, a web app that writes what you say, in Hindi, Hinglish and other languages." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="case" data-page="case">
+  <header class="nav" id="nav"><a class="mark" href="/">tania<i>.</i></a><nav class="nav-links" aria-label="Main"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#stack">Stack</a><a href="/#journey">Journey</a><a href="/#contact">Contact</a></nav><div class="nav-end"><a class="cv" href="/cv/Tania_Resume.pdf" download="Tania_Resume.pdf">Résumé <span aria-hidden="true">↓</span></a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button></div></header>
+  <div class="drawer" id="drawer"><nav aria-label="Menu"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#stack">Stack</a><a href="/#journey">Journey</a><a href="/#contact">Contact</a></nav><p class="drawer-cv"><a href="/cv/Tania_Resume.pdf" download="Tania_Resume.pdf">Résumé ↓</a></p></div>
+  <main>
+    <section class="chead">
+      <div class="chead-grid"><div class="col">
+        <p class="mono">Case study · 4 of 4</p>
+        <h1>Vaani</h1>
+        <p class="lede">Speak, and it is written. Vaani turns your voice into text you can copy or share, with a lotus pond as the microphone.</p>
+        <ul class="metas"><li><b>My part</b> idea, design, build, launch</li><li><b>Worked</b> alone</li><li><b>Built with</b> JavaScript · Vite · three.js · Whisper on Groq · Vercel</li></ul>
+        <div class="btns"><a class="pill" href="https://vaani-phi-nine.vercel.app/" target="_blank" rel="noopener">Open the live site</a></div>
+      </div>
+      <div class="shotframe" aria-hidden="true"><figure><img src="/shots/vaani.jpg" alt="" /></figure></div></div>
+    </section>
+    <section class="csec rv"><h2 data-n="the problem">Saying it is easier than typing it</h2><div>
+      <p>Typing a long message on a phone is slow, and slower when you think in Hindi or mix it with English.</p>
+      <p class="big">You should be able to just say it, and get text you can send.</p>
+      </div></section>
+    <section class="csec rv"><h2 data-n="what I did">What Vaani does</h2><div>
+      <ul>
+        <li>Tap the lotus and speak in any language. The words appear after each pause.</li>
+        <li>Hindi can be written in Devanagari or in <b>Hinglish</b>.</li>
+        <li>Upload a recording you already have and get it as text.</li>
+        <li>Records are saved on your own device, where you can search, edit, pin and share them.</li>
+        <li>Visitors can try a small free demo without a passcode.</li>
+      </ul>
+      </div></section>
+    <section class="csec rv"><h2 data-n="the choices">What I chose</h2><div>
+      <ul class="choices">
+        <li><b>Use a Whisper speech model (on Groq), not the browser’s own voice typing.</b> It works out the language by itself.</li>
+        <li><b>Cut the audio at pauses.</b> Text arrives while you are still talking.</li>
+        <li><b>Keep the key on the server.</b> It never reaches the browser.</li>
+        <li><b>Limit the free demo</b> and keep part of the allowance back, so visitors cannot use it all up.</li>
+      </ul>
+      </div></section>
+    <section class="csec rv"><h2 data-n="where the machine stops">What the AI does, and what you check</h2><div>
+      <p>The model turns speech into text. It can mishear, so every record can be edited before you send it. Pieces that look like silence or noise are dropped, so it does not make up words for them.</p>
+      <p>To be transcribed, the audio is sent to Groq.</p>
+      </div></section>
+    <nav class="casenav" aria-label="More work"><a class="ghost" href="/work/nookd/">← Previous: Nookd</a><a class="pill" href="/#contact">Get in touch →</a></nav>
+    <p class="mono" style="text-align:center;padding:0 0 40px;margin:0">Designed and built by Tania, 2026.</p>
+  </main>
+  <script type="module" src="/src/case.js"></script>
+</body>
+</html>

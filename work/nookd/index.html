@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nookd — Tania, AI Product Manager</title>
+  <meta name="description" content="How I built Nookd, a group chat where nobody sees your phone number and a private chat needs your yes." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="case" data-page="case">
+  <header class="nav" id="nav"><a class="mark" href="/">tania<i>.</i></a><nav class="nav-links" aria-label="Main"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#stack">Stack</a><a href="/#journey">Journey</a><a href="/#contact">Contact</a></nav><div class="nav-end"><a class="cv" href="/cv/Tania_Resume.pdf" download="Tania_Resume.pdf">Résumé <span aria-hidden="true">↓</span></a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button></div></header>
+  <div class="drawer" id="drawer"><nav aria-label="Menu"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#stack">Stack</a><a href="/#journey">Journey</a><a href="/#contact">Contact</a></nav><p class="drawer-cv"><a href="/cv/Tania_Resume.pdf" download="Tania_Resume.pdf">Résumé ↓</a></p></div>
+  <main>
+    <section class="chead">
+      <div class="chead-grid"><div class="col">
+        <p class="mono">Case study · 3 of 4</p>
+        <h1>Nookd</h1>
+        <p class="lede">In most group chats, joining means handing your number to strangers. I built a group chat where people see only your username, and have to ask before talking to you alone.</p>
+        <ul class="metas"><li><b>My part</b> research, plan, design, build, launch</li><li><b>Worked</b> alone</li><li><b>Built with</b> JavaScript · TypeScript · Node.js · PostgreSQL · three.js</li></ul>
+        <div class="btns"><a class="pill" href="https://nookd.nookd.workers.dev/" target="_blank" rel="noopener">Open the live site</a></div>
+      </div>
+      <div class="shotframe" aria-hidden="true"><figure><img src="/shots/nookd.jpg" alt="" style="object-position: top center" /></figure></div></div>
+    </section>
+    <section class="csec rv"><h2 data-n="the problem">One group, and your number is out</h2><div>
+      <p>Join a college, office or society group and every member can see your phone number. Anyone in it can then message or call you.</p>
+      <p class="big">You joined for the group, not to be reached by everyone in it.</p>
+      </div></section>
+    <section class="csec rv"><h2 data-n="what I did">What Nookd does</h2><div>
+      <ul>
+        <li>Researched the problem and the apps already out there, then wrote a build plan that starts with how someone could try to get a number.</li>
+        <li>Accounts use an email and password. Nookd <b>never asks for a phone number</b>, and others see only your username.</li>
+        <li>You join a group only by saying yes to an invite or opening an invite link.</li>
+        <li>A private chat needs a request first. <b>Declined, or ignored for 72 hours,</b> and that person cannot ask again.</li>
+        <li>Report and block, with a separate safety desk for moderators, plus an app lock.</li>
+        <li>Every chat sits in a moving 3D world. There are 27 to pick from for private chats.</li>
+      </ul>
+      </div></section>
+    <section class="csec rv"><h2 data-n="the choices">What I chose</h2><div>
+      <ul class="choices">
+        <li><b>Go past hiding the number.</b> Other apps can already hide it, so the work is in who is allowed to reach you.</li>
+        <li><b>One request, not many.</b> A “no” should not have to be said twice.</li>
+        <li><b>Never tell the sender why.</b> A decline and an ignore look the same, so it feels less like something to fight back against.</li>
+        <li class="no"><b>Said no to phone number sign-up</b> because the app should not hold numbers at all, and text messages cost money.</li>
+      </ul>
+      </div></section>
+    <section class="csec rv"><h2 data-n="what is not done">Where it stands</h2><div>
+      <p>Messages travel over an encrypted connection, but they are <b>not end-to-end encrypted yet</b>. Push notifications and offline sending are still to be built. The privacy notice is a draft.</p>
+      </div></section>
+    <nav class="casenav" aria-label="More work"><a class="ghost" href="/work/taana/">← Previous: Taana</a><a class="pill" href="/work/vaani/">Next: Vaani →</a></nav>
+    <p class="mono" style="text-align:center;padding:0 0 40px;margin:0">Designed and built by Tania, 2026.</p>
+  </main>
+  <script type="module" src="/src/case.js"></script>
+</body>
+</html>
